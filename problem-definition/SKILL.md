@@ -1,9 +1,9 @@
 ---
-name: software-problem-framing
+name: problem-definition
 description: "梳理软件项目为什么做、为谁做、先解决什么，以及怎样判断有价值。"
 ---
 
-# 明确问题与价值
+# 问题定义
 
 - **思考：**为什么做？为谁做？解决什么问题？如何判断有效？
 
