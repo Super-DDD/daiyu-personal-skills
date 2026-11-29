@@ -1,0 +1,6 @@
+interface:
+  display_name: "Requirements Analysis"
+  short_description: "从用例、规则和验收条件推进 DDD 战略设计，明确模型边界与上下文关系"
+  default_prompt: "用 $requirements-analysis 用业务语言梳理关键用例和验收条件，分析子域、候选限界上下文及其关系。"
+policy:
+  allow_implicit_invocation: false
