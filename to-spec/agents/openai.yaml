@@ -1,5 +1,5 @@
 interface:
-  display_name: "to-spec"
-  short_description: "把已有讨论整理成工程 spec，确认测试 seam 后写入项目 tracker"
+  display_name: "To Spec · 编写功能规格说明"
+  short_description: "将已有讨论整理成 spec，确认测试所用的 seam 后发布到 issue tracker"
 policy:
   allow_implicit_invocation: false

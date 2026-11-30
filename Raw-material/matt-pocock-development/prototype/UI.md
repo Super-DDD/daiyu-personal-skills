@@ -1,46 +1,35 @@
-# UI prototype
+# 界面原型
 
-在一条 route 上生成几种结构差异显著的 UI variant，通过底部悬浮栏切换。用户在浏览器中比较，选一种或取几种设计的不同部分，再丢弃其余部分。问题涉及逻辑或状态时读 [LOGIC.md](LOGIC.md)。
+当用户想比较仪表盘、设置页或其他界面的几种布局时，把不同方案（variant）放在同一路由上，通过底部悬浮栏切换。用户可以在浏览器中逐一比较，选中整套方案，也可以组合各方案中的局部设计。要验证状态或业务规则时，参见[逻辑原型](LOGIC.md)。
 
-## 适用问题
+## 选择承载原型的页面
 
-例如「这个页面应该长什么样」「确定 dashboard 前想看几个方案」「试试设置页的另一种布局」。当用户只能在脑中比较几个模糊的 mockup 时，就适合做这个 prototype。
+优先在**已有页面**中比较。真实的页眉、侧边栏、数据和信息密度能暴露空白页面上看不出的问题。用 `?variant=` 查询参数选择方案，沿用页面的数据获取、路由参数和身份验证，只切换需要比较的部分。仪表盘的新区域、设置页的新卡片、已有流程中的新步骤，都适合嵌入现有页面。
 
-## 优先依附现有页面
+如果要探索全新的顶层页面，或某个流程确实无处可嵌入，再按项目约定新建临时路由。在路径或文件名中加上 `prototype`，沿用相同的查询参数和切换栏。
 
-在应用真实的 header、sidebar、数据和信息密度中，UI 更容易判断。独立的空页面容易掩盖问题。
+## 制作步骤
 
-**A. 调整已有页面（首选）。** 在同一条 route 上用 `?variant=` 控制渲染。保留已有的数据获取、参数和认证，只切换渲染的部分。Dashboard 的新区域、设置页的新卡片或既有流程中的新步骤，都可以挂进宿主页面。
+1. **写明问题和方案数量。** 默认做三种方案，最多五种。在原型所在处或文件顶部用一行说明计划，例如「在现有的 `/settings` 路由上比较三种设置页布局，用 `?variant=` 切换」。
+2. **比较结构上的取舍。** 每个方案都应服务于同一页面用途，使用可获取的数据和项目已有的组件库或样式系统，如 Tailwind CSS、shadcn、MUI 或普通 CSS。分别导出命名清楚的组件，如 `VariantA`、`VariantB`、`VariantC`。有意改变布局、信息层级或主要操作的呈现方式。如果两个方案都是略有差别的卡片网格，就让其中一个采用另一种结构。
+3. **接入切换组件。** 已有页面保留上层的数据获取逻辑，按参数切换渲染的子树。新页面也使用同一个切换组件，临时路由可形如 `/prototype/<name>`。以下伪代码按项目框架调整。
 
-**B. 新页面（最后选项）。** 仅适用于全新的顶层界面或无法合理嵌入的流程。先确认没有合适的宿主，再依项目约定建临时 route，路径或文件名带 `prototype`，使用同样的 `?variant=`。两种形式共用底部切换栏。
+   ```tsx
+   const variant = searchParams.get('variant') ?? 'A';
+   return (
+     <>
+       {variant === 'A' && <VariantA {...data} />}
+       {variant === 'B' && <VariantB {...data} />}
+       {variant === 'C' && <VariantC {...data} />}
+       <PrototypeSwitcher variants={['A','B','C']} current={variant} />
+     </>
+   );
+   ```
 
-## 步骤
+4. **实现底部悬浮栏。** 固定在屏幕底部中央。左右箭头循环切换，中间显示当前方案的标识及名称，例如「B · 侧边栏布局」。通过框架路由更新查询参数（如 Next.js 的 `router.replace` 或 React Router 的 `navigate`），使分享链接或刷新页面都能还原所选方案。支持左右方向键，焦点在 `<input>`、`<textarea>` 或 `[contenteditable]` 内时保留其原生按键行为。用高对比度背景或轻微阴影区分切换栏与待评估的界面。把切换栏放在项目的共享组件目录，并用 `process.env.NODE_ENV !== 'production'` 或等效条件在生产构建中隐藏它。
+5. **交给用户比较。** 提供页面链接和 `?variant=` 的可选值。「我想用 B 的页眉配 C 的侧边栏」也是明确的设计结论。
+6. **记录选择并收尾。** 写下选中了哪些设计及其理由，按[原型验证](../prototype.md)保存完整方案以备复查。对于已有页面，把选中的设计落实到该页面。对于新页面，将选中的设计实现为正式路由。从主分支移除落选方案和切换栏。若为原型新建过临时路由，也将其移除。
 
-1. **说明问题和数量。** 默认做 3 个 variant，最多 5 个。用一行写明计划，放在 prototype 所在位置或文件顶部注释。例：「在现有 `/settings` route 上为设置页做三种 variant，通过 `?variant=` 切换。」用户稍后也可以阅读。
-2. **设计不同的结构。** 每种 variant 都遵循页面用途、可访问的数据和项目已有的组件库与样式系统（TailwindCSS、shadcn、MUI 或普通 CSS 等）。为导出的组件起清楚的名字，如 `VariantA`、`VariantB`、`VariantC`。改变布局、信息层级或主要操作方式。若两个草案都只是略改 card grid，就明确要求其中一个重新设计并避开 card grid。
-3. **连接 variant。** 在 route 上使用一个切换组件。
-
-```tsx
-// pseudo-code, adapt to the project's framework
-const variant = searchParams.get('variant') ?? 'A';
-return (
-  <>
-    {variant === 'A' && <VariantA {...data} />}
-    {variant === 'B' && <VariantB {...data} />}
-    {variant === 'C' && <VariantC {...data} />}
-    <PrototypeSwitcher variants={['A','B','C']} current={variant} />
-  </>
-);
-```
-
-   形式 A 保留切换组件上方的数据获取，只切换渲染子树。形式 B 在 `/prototype/<name>` 下的临时 route 挂载同一切换组件。
-
-4. **底部切换栏。** 在屏幕底部居中固定显示左箭头、当前 variant 和右箭头。左右循环切换，有名称时连同 key 显示，如 `B (Sidebar layout)`。点击后用框架 router 更新 URL query parameter（Next 的 `router.replace`、React Router 的 `navigate` 等），让链接可分享、刷新后仍是同一 variant。支持 ← / → 键；当焦点位于 `<input>`、`<textarea>` 或 `[contenteditable]` 时不拦截。用高对比度胶囊、轻阴影等与待评价的界面区分。在生产构建中用 `process.env.NODE_ENV !== 'production'` 或等效检查隐藏切换栏。将其放在项目共享 UI 的位置，供两种形式复用。
-5. **交给用户。** 提供 URL 和 `?variant=` 的可用值。用户可能会说「想要 B 的 header 加 C 的 sidebar」，这往往就是他们要的设计。
-6. **记录结论并清理。** 记下获选的 variant 和理由，按 [prototype](../prototype.md) 保存一手资料。形式 A 把获选设计融入现有页面，main 中移除其他 variant 和切换栏。形式 B 将获选设计实现为正式 route，main 中移除临时 route 和切换栏。完整 variant 集合保存在临时 branch，留在 main 会逐渐过时并误导读者。
-
-## Anti-patterns
-
-只改颜色或文案无法比较结构。共享 header 可以，共享整个 layout 则会限制独立设计。可读取真实数据，需要写入时指向 stub，聚焦外观问题。Prototype 代码省去了测试和大部分错误处理，融入生产代码时要按正式要求重新实现。
+只改配色或文案，难以检验布局取舍。各方案可以共用页眉，但应能独立安排整体布局。原型可以读取真实数据，写操作则接到 stub（桩实现）。选中的设计进入生产代码时，按正式要求重新实现，补足测试和错误处理。
 
 [英文原文](https://github.com/mattpocock/skills/blob/abeeaf9/skills/engineering/prototype/UI.md)

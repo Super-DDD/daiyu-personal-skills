@@ -1,5 +1,5 @@
 interface:
-  display_name: "to-tickets"
-  short_description: "把 spec 拆成可独立验证的 ticket，确认依赖后发布到 tracker"
+  display_name: "To Tickets · 拆分开发工单"
+  short_description: "把计划或 spec 拆成可独立验证的 ticket，确认前置依赖后发布"
 policy:
   allow_implicit_invocation: false

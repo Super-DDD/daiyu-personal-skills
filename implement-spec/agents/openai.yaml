@@ -1,5 +1,5 @@
 interface:
-  display_name: "implement-spec"
-  short_description: "按 ticket 依赖并行实现整份 spec，合入 integration branch 并审查"
+  display_name: "Implement Spec · 统筹整份 spec 的实现"
+  short_description: "按 ticket 依赖并行开发，在 integration branch 上集成并审查整份改动"
 policy:
   allow_implicit_invocation: false

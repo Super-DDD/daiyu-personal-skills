@@ -1,79 +1,67 @@
 ---
 name: to-tickets
-description: "把计划、spec 或当前对话拆成一组 tracer-bullet ticket。为每个 ticket 声明 blocking edge，并发布到已配置的 issue tracker。本地每个 ticket 一个文件，issue tracker 使用原生阻塞关系。"
+description: "将计划、spec 或已有讨论拆成可独立验证的 ticket，确认前置依赖后，按项目约定发布。"
 ---
 
 <!-- 译自 https://github.com/mattpocock/skills/blob/abeeaf9/skills/engineering/to-tickets/SKILL.md -->
 
-# to-tickets
+# To Tickets · 拆分开发工单
 
-把计划、spec 或对话拆成一组**ticket**。每个 ticket 代表一个 tracer-bullet vertical slice，并列出**阻塞**它的前置 ticket。
+把一项工作拆成一组 ticket（开发工单）。每张工单打通一条可演示或验证的端到端路径，并明确哪些前置工单完成后才能开工。
 
-你应当已经知道项目使用的 issue tracker 和 triage label 名称。如果没有，请让用户运行 [`$setup-matt-pocock-skills`](../setup-matt-pocock-skills/SKILL.md)。
+沿用项目配置的 issue tracker 和 triage 标签。如果配置不明，请用户运行 [`$setup-matt-pocock-skills`](../setup-matt-pocock-skills/SKILL.md)。
 
-## 流程
+## 1. 收集已有信息
 
-### 1. 收集上下文
+从当前对话出发。如果用户提供了 spec 路径、issue 编号或链接，阅读其完整正文及所有评论。
 
-基于当前对话中已有的信息开展。如果用户给了一个引用，例如 spec 路径、issue 编号或 URL，就获取完整正文以及所有评论并阅读。
+## 2. 了解相关代码
 
-### 2. 探索代码库（可选）
+尚未查看代码库时，先弄清现有实现。工单标题和描述采用项目术语表中的领域用语，并遵循相关架构决策记录（ADR）。留意哪些预备性重构（prefactoring）能降低后续实现的难度。
 
-如果还没探索过代码库，就弄清它的当前状态。ticket 的标题和描述应使用项目术语表的 domain language，并遵循涉及范围内的 ADR。
+## 3. 沿端到端路径拆分
 
-留意有哪些地方可以先重构，让实现变得更容易。先让改动变得容易，再做那项容易的改动。
-
-### 3. 起草 vertical slice
-
-把工作拆成 tracer-bullet ticket。
+采用纵向切片（vertical slice）。原文所说的 *tracer bullet*，是指先让一条范围很窄的路径贯穿所涉及的各层，并能实际运行。
 
 <vertical-slice-rules>
 
-- 每个切片都贯通一条窄而**完整**的路径，穿过各层（数据模式、API、UI、测试）。切片沿这条路径纵切，避免横向只切出单独一层。
-- 每个切片做完后都能单独演示或验证。
-- 每个切片的大小应能放进一个全新的 context window。
-- 为实现做准备的重构应先完成。
+- 每张工单交付一项完整行为，贯通所需的 schema、API、界面和测试。
+- 每个切片完成后都可以单独演示或验证。
+- 每张工单的规模应允许 agent 在一个新的上下文窗口内完成。
+- 如需预备性重构，将其排在相应功能改动之前。
 
 </vertical-slice-rules>
 
-为每个 ticket 列出**blocking edge**，也就是必须先完成的其他 ticket。没有 blocker 的 ticket 可以立即开工。
+为每张 ticket 列出它的 blocker，即开工前必须完成的前置工单。依赖图中的每条阻塞关系就是一条 blocking edge。没有 blocker 的工单可以立即开始。
 
-**大范围重构是 vertical slice 的例外。** 大范围重构指一项机械性的改动，例如重命名一列、修改一个共享符号的类型，影响范围遍及代码库。一次编辑就会破坏数千处调用，无法让任一 vertical slice 独立通过检查。此时按 **扩展–收缩（expand–contract）** 安排。先扩展，在旧形式旁加入新形式，确保现有调用照常运行。再按影响范围分批迁移调用点，例如按包或目录，每批建一个 ticket，依赖前面的 expand ticket。旧形式还在，CI 就能逐批保持通过。最后收缩，等所有调用点迁移完再删除旧形式，contract ticket 依赖所有 migration ticket。如果连分批迁移也无法各自保持检查通过，就保留这个顺序，在同一条 integration branch 完成各批，并让各批都成为最后一张「集成并验证」ticket 的前置项，只在最后这个 ticket 保证检查通过。
+**波及整个代码库的机械性重构**可能无法按功能切片。例如，重命名一列或更改共享符号的类型，可能同时影响数千处调用，使任何一个功能切片都无法独立通过检查。此时采用「扩展—迁移—收缩」的顺序（expand–contract）。
 
-### 4. 请用户评议
+1. 扩展。保留旧形式，同时引入新形式，使现有调用继续工作。
+2. 迁移。按影响范围分批迁移调用点，例如每个包或目录一批。每批单独建单，依赖扩展工单。借助新旧形式共存，让CI 检查逐批保持通过。
+3. 收缩。所有调用点迁移完毕后删除旧形式。收缩工单依赖全部迁移工单。
 
-把拟定的拆分方案列成编号列表。每个 ticket 展示以下内容。
+如果各批次仍无法独立通过检查，保留上述顺序，让各批次共用一条 integration branch（集成分支）。最后建一张「集成并验证」工单，依赖所有批次，由这张工单统一确保检查通过。
 
-- **标题**，简短且能说明这个 ticket做什么。
-- **blocker**，开始前必须完成哪些 ticket（如有）。
-- **交付结果**，这个 ticket会实现什么端到端行为。
+## 4. 与用户确认拆分方案
 
-询问用户以下问题。
+按编号列出每张工单的**标题**、**前置工单**和**交付的端到端行为**。请用户判断每张工单是否过大或过小、列出的依赖是否确实会阻止开工，以及哪些工单应合并或继续拆分。根据反馈调整，直到用户认可。
 
-- 粒度是否合适，会不会太粗或太细？
-- 阻塞关系是否准确，每个 ticket 是否只依赖确实挡住它的 ticket？
-- 哪些 ticket 需要合并或进一步拆分？
+## 5. 发布工单
 
-根据反馈迭代，直到用户认可拆分方案。
+按项目配置的方式发布已确认的工单，先创建前置工单，再创建依赖它的工单。
 
-### 5. 发布到已配置的 issue tracker
+- **本地文件。** 每张工单单独写入 `.scratch/<feature-slug>/issues/<NN>-<slug>.md`。从 `01` 开始按依赖顺序编号，在 `Blocked by` 字段列出前置工单的编号或标题。
+- **Issue tracker（如 GitHub、Linear）。** 为每张 ticket 创建一个 issue。优先用平台原生的阻塞关系记录依赖，否则在 `Blocked by` 字段引用前置 issue 的实际编号。如果工作来自已有 issue，按项目的 tracker 文档将各工单建为它的 sub-issue。除非另有指示，添加 `ready-for-agent` 标签，供 agent 领取。
 
-发布通过确认的 ticket。发布方式由 `$setup-matt-pocock-skills` 配置的 issue tracker 决定。两种方式的 ticket 内容相同，blocking edge 的记录方式不同。
-
-- **本地文件** → 每个 ticket 单独写到 `.scratch/<feature-slug>/issues/<NN>-<slug>.md`，从 `01` 开始按依赖顺序编号，前置 ticket 在前。每个文件的`Blocked by`列出依赖 ticket 的编号或标题。使用下方的单个 ticket 的模板，每个 ticket 一个文件。
-- **issue tracker（GitHub、Linear 等）** → 按依赖顺序发布，一个 ticket 对应一个 issue，确保可以用实际的 issue 编号来引用 blocker。平台支持原生阻塞关系时就使用它，否则在每个 ticket 的`Blocked by`填上阻塞它的 issue。来源是已有 issue 时，把每个 ticket 建成它的子 issue，操作方式见 issue tracker 的配置文档。除非有其他指示，打上 `ready-for-agent` triage label。创建后的 ticket 即可由 agent 领取。
-
-优先处理**frontier**，也就是所有 blocker 均已完成的 ticket。若依赖关系是一条直链，就从上到下处理。
-
-保留父 issue 的现有内容和状态。
+优先处理当前的 frontier，即所有前置依赖都已满足、可以开工的那组 ticket。若依赖关系构成单链，就沿链依次推进。保留父 issue 的内容和状态。
 
 <local-ticket-template>
 
-# <NN>：<ticket 标题>
+# <NN>：<工单标题>
 
-**What to build:** 从用户角度描述这个 ticket会实现的端到端行为，避免按代码层列实现清单。
+**What to build:** 从用户视角描述这张工单交付的端到端行为。
 
-**Blocked by:** 列出阻塞它的 ticket 编号或标题，或填写`None (can start immediately)`。
+**Blocked by:** 列出前置工单的编号或标题。可以立即开工时填 `None (can start immediately)`。
 
 **Status:** ready-for-agent
 
@@ -86,21 +74,21 @@ description: "把计划、spec 或当前对话拆成一组 tracer-bullet ticket�
 
 ## Parent
 
-引用 issue tracker 里的父 issue。来源是已有 issue 时才保留本节。
+引用父 issue。仅在来源为已有 issue 时保留本节。
 
 ## What to build
 
-从用户角度描述这个 ticket会实现的端到端行为，避免按代码层列实现清单。
+从用户视角描述这张工单交付的端到端行为。
 
 ## Acceptance criteria
 
-- [ ] 条件 1
-- [ ] 条件 2
+- [ ] 验收条件 1
+- [ ] 验收条件 2
 
 ## Blocked by
 
-逐个引用阻塞它的 ticket，或填写`None (can start immediately)`。若已用平台原生关系标注 blocker，省略本节。
+逐一引用前置工单。可以立即开工时填 `None (can start immediately)`。已使用平台原生阻塞关系时省略本节。
 
 </issue-template>
 
-两种格式都省去具体的文件路径和代码片段，因为它们很快就会过时。有一种例外。如果原型中的片段能比文字更准确地表达某个决定，例如状态机、reducer、数据模式或类型结构，就把它放到对应的位置，简要注明它来自原型。只保留承载决策的关键部分。
+两种模板都应省略容易过时的具体文件路径和代码。若原型中的状态机、reducer、schema 或类型结构比文字更能准确表达某项决策，可就地摘录承载该决策的片段，并注明原型来源。
