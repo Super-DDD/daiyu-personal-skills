@@ -27,14 +27,15 @@ metadata:
 
 进入下面三个环节前，先向用户说明通用语言的约定。梳理问题、用例和领域时，从使用者的说法和具体场景出发，在讨论中共同确定术语的含义；讨论和分析文档中不要使用代码片段或具体的类名、函数名、变量名、字段名。将已确认的词义记入当前项目的 `glossary.md`，有分歧的标为待确认，后续沟通沿用已确认的用语。进入概要设计或实现时，再根据这些概念讨论具体命名。执行所选环节时，沿用这项约定和已有词汇表。
 
-沿着业务到架构走。先用 [`$software-problem-framing`](../software-problem-framing/SKILL.md) 弄清为谁解决什么问题，再用 [`$software-requirements`](../software-requirements/SKILL.md) 从用例梳理业务规则，通过 DDD 战略设计明确子域、候选限界上下文与上下文关系，最后用 [`$software-high-level-design`](../software-high-level-design/SKILL.md) 划分模块职责、说明协作方式。已有场景、约束和足以支撑当前架构判断的边界分析时，可以直接从概要设计开始。需要判断材料是否够用时，读[软件工程流程](references/software-engineering.md)。
+沿着业务到架构走。先用 [`$problem-definition`](../problem-definition/SKILL.md) 弄清为谁解决什么问题，再用 [`$requirements-analysis`](../requirements-analysis/SKILL.md) 从用例梳理业务规则，通过 DDD 战略设计明确子域、候选限界上下文与上下文关系，最后用 [`$high-level-design`](../high-level-design/SKILL.md) 划分模块职责、说明协作方式。已有场景、约束和足以支撑当前架构判断的边界分析时，可以直接从概要设计开始。需要判断材料是否够用时，读[软件工程流程](references/software-engineering.md)。
 
 ## 随时可以单独用的工具
 
-- 想核实 Spec 是否满足、概念是否连贯、结构带来哪些复杂性 → [`$verify`](../verify/SKILL.md)。
-- 想亲自审查一批改动，走读生产代码并通过问询检验理解 → [`$human-pr`](../human-pr/SKILL.md)。
+- 想核实 Spec 是否满足、概念是否连贯、结构带来哪些复杂性 → [`$verifying`](../verifying/SKILL.md)。
+- 向同事交付前，想在本地逐组通读代码、处理意见并复看修订 → [`$reviewing`](../reviewing/SKILL.md)。
+- 想在 GitLab 上逐份审查 MR、处理讨论串并更新原 MR → [`$human-pr`](../human-pr/SKILL.md)。
 - 想直接看刚才改了什么、现在怎么用 → [`$show-me`](../show-me/SKILL.md)。
-- 上一句太绕，想换成大白话 → [`$bro`](../bro/SKILL.md)。想用提问和新案例检验自己到底懂没懂 → [`$challenge-me`](../challenge-me/SKILL.md)。
+- 上一句太绕，想换成大白话 → [`$bro`](../bro/SKILL.md)。想用提问和新案例检验自己到底懂没懂 → [`$challenging`](../challenging/SKILL.md)。
 - 想查当初为什么这样定、依据在哪 → [`$why`](../why/SKILL.md)。
 - 准备换会话，要把进展和未决事项带过去 → [`$handoff`](../handoff/SKILL.md)。
 - 想把个人经验做成 Skill → [`$thought-to-skill`](../thought-to-skill/SKILL.md)。想检查给 Agent 读的指令写得是否清楚 → [`$writing-for-agents`](../writing-for-agents/SKILL.md)。

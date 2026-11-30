@@ -22,4 +22,6 @@ disable-model-invocation: true
 
 启动审阅 sub-agent，把修改前的 commit、修改后的 Skill、用户认可的改法和已有案例交给它，请它按 [$skill-review](../skill-review/SKILL.md) 审查。用原案例的输入，按修改后的指令走到相关环节，说明 Agent 接下来会怎么做，再与当时的实际做法和用户的预期对照。只有新想法时，用一个符合其适用场景的例子推演。
 
+若改动涉及流程结构，请 sub-agent 对照 [Skill 工作流程](../thought-to-skill/references/skill-workflows.md)审查。推演线性流程时，检查当前步骤在什么条件下可以进入下一步。推演树形流程时，检查用户回答后应当继续追问、等待前提明确，还是进入收尾。
+
 请 sub-agent 返回判断及依据，如需调整则附上原句、建议改法和理由。用户采纳建议后，由主 Agent 修改。若这次修改改变了 Agent 在案例中的处理方式，再用同一场景走一遍受影响的环节。向用户展示最终版本和审查结论，用户认可后结束。

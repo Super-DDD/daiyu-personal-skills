@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Review"
+  short_description: "审查 Skill 的用语和执行过程，给出具体改法与理由"
+  default_prompt: "用 $skill-review 审查这份 Skill，先给我看修改建议。"

@@ -12,10 +12,7 @@ description: "把想复用的经验或做法整理成大纲，经用户认可后
 
 用 [$aligning](../aligning/SKILL.md) 围绕用户想复用的做法逐轮讨论。直接用 Aligning 收尾时的[四项总结](../aligning/inspect-structure.md)作为初版大纲。在大纲中写明目标 Skill 的触发方式：由用户手动调用，还是也允许 Agent 根据任务选择。
 
-在 Modeling 中为目标 Skill 的整体流程选定以下一种结构，说明流程从哪里开始、何时结束。
-
-- **线性结构（linear sequence）**　从第一步按顺序执行到最后一步，完成最后一步即结束。
-- **树形结构（decision tree）**　如果后续要讨论什么取决于用户的回答，按[树形工作流程](references/decision-tree.md)设计。
+在 Modeling 中，参考 [Skill 工作流程](references/skill-workflows.md)，为目标 Skill 的整体流程选定一种结构（线性或树形），说明流程从哪里开始、何时结束。
 
 将这份大纲呈给用户，确认是否可以据此成稿。有出入就围绕差异修订，用户同意后再写初版。
 
