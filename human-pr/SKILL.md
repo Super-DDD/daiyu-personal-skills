@@ -17,7 +17,7 @@ description: "把待审改动按功能整理成 GitLab MR，逐份陪我走读�
 
 ## 3. 每份 MR 先走读，再问询
 
-给出当前 MR 的链接，用 [`$walking-through-code`](../walking-through-code/SKILL.md) 陪用户过一遍这份 diff 涉及的业务流程。读完这条业务路线后，用 [`$code-mastery`](../code-mastery/SKILL.md) 围绕同一份改动逐轮提问，由用户给出审查意见。熟悉程度决定展开多深。用户可以随时在网页上对具体代码行写评论。
+给出当前 MR 的链接，用 [`$walking-through-code`](../walking-through-code/SKILL.md) 陪用户过一遍这份 diff 涉及的业务流程。读完这条业务路线后，按 [`$challenging`](../challenging/SKILL.md) 的方式围绕同一份改动逐轮提问，由用户给出审查意见。熟悉程度决定展开多深。用户可以随时在网页上对具体代码行写评论。
 
 ## 4. 处理评论，交回原 MR 复看
 

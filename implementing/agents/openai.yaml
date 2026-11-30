@@ -1,0 +1,6 @@
+interface:
+  display_name: "Implementing"
+  short_description: "接过已确认的 Spec，拆分工单、集成实现并按约定验收"
+  default_prompt: "用 $implementing 实现这份已确认的 Spec，并按其中的验收约定交付证据。"
+policy:
+  allow_implicit_invocation: false

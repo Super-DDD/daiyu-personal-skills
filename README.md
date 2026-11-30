@@ -13,15 +13,19 @@
 
 - [`$aligning`](aligning/SKILL.md) 围绕一个问题持续追问，通过逐轮访谈对齐双方的目标、想法或需求。
 - [`$challenging`](challenging/SKILL.md) 围绕刚讨论过的关键点逐轮出判断题，每轮答后给反馈，再根据你的回答继续追问。
-- [`$grounding`](grounding/SKILL.md) 把已有讨论整理为 Background、Intent 和 Spec，先确认需求，再约定可行的验收方式。
-- [`$verify`](verify/SKILL.md) 核对当前成果与约定，给出证据。[`$show-me`](show-me/SKILL.md) 展示本轮实际变化，可在任一阶段单独调用。
-- [`$human-pr`](human-pr/SKILL.md) 确认范围和分组后逐组提 MR，陪你读懂改动并逐轮问询，并根据评论更新原 MR。想沿业务用例通读源码时用 [`$walking-through-code`](walking-through-code/SKILL.md)，想让 Agent 提问检验理解时用 [`$code-mastery`](code-mastery/SKILL.md)。
+- [`$building-confidence`](building-confidence/SKILL.md) 在实现前把已对齐的需求和验收约定写成一份 Spec，供交付时核验。
+- [`$implementing`](implementing/SKILL.md) 从已确认的 Spec 拆分工单、集成实现，按原验收约定交付证据。
+- [`$reviewing`](reviewing/SKILL.md) 在本地审查分支逐组通读代码、检验理解并复看修订。例：`$reviewing 陪我审这次导出功能的改动。`
+- [`$verifying`](verifying/SKILL.md) 核对当前成果与约定，给出证据。[`$show-me`](show-me/SKILL.md) 展示本轮实际变化，可在任一阶段单独调用。
+- [`$human-pr`](human-pr/SKILL.md) 在 GitLab 上逐份审查 MR，根据评论更新原 MR。通读源码时用 [`$walking-through-code`](walking-through-code/SKILL.md)，检验理解时参考 [`$challenging`](challenging/SKILL.md)。
 - 需要专门分析业务问题、需求或概要设计时，见[软件工程理解与概要设计](learn-or-do/references/software-engineering.md)。
 - [Thought to Skill](thought-to-skill/SKILL.md) 将经验、想法与实践反馈提炼为可试用的 Skill。
+- [Skill Review](skill-review/SKILL.md) 审查指定的 Skill，给出修改建议，待用户认可后落实。
 - [Bro｜说人话](bro/SKILL.md) 是 [Poteto 的 bro](https://github.com/cursor/plugins/blob/7a58391/pstack/skills/bro/SKILL.md) 的中文译本。
 - [Why｜追溯决策理由](why/SKILL.md) 是 [Poteto 的 why](https://github.com/cursor/plugins/blob/7a58391/pstack/skills/why/SKILL.md) 的中文译本。
 - [Handoff｜交接](handoff/SKILL.md) 是 [Matt Pocock 的 handoff](https://github.com/mattpocock/skills/blob/abeeaf9/skills/productivity/handoff/SKILL.md) 的中文译本。
 - [Writing for Agents｜为 Agent 编写文档](writing-for-agents/SKILL.md) 是 [Matt Pocock 的 writing-for-agents](https://github.com/mattpocock/skills/blob/abeeaf9/skills/productivity/writing-for-agents/SKILL.md) 的中文译本，按个人偏好设为手动调用。
+- [Teach · 引导式教学](teach/SKILL.md) 是 Matt Pocock 的跨会话教学 Skill 中文译本，包含学习目标、学习记录、资源清单和术语表模板。
 - [Matt Pocock 开发流程中文译稿](Raw-material/matt-pocock-development/README.md) 收录从想法到交付的主流程、相关 Skill 和术语索引约定。
 - `Raw-material/` 保存原始设想、早期版本和摘出的材料。
 
@@ -32,7 +36,7 @@
 更新后在本仓库提交并推送：
 
 ```sh
-git add ask-matt grill-me grilling grill-with-docs domain-modeling prototype setup-matt-pocock-skills to-spec to-tickets implement-spec tdd codebase-design code-review human-pr walking-through-code code-mastery pr retro intent spec modeling implement bro why challenge-me handoff writing-for-agents learn-or-do verify show-me thought-to-skill software-problem-framing software-requirements software-high-level-design Raw-material README.md
+git add ask-matt grill-me grilling grill-with-docs domain-modeling prototype setup-matt-pocock-skills to-spec to-tickets implement-spec teach tdd codebase-design code-review human-pr walking-through-code reviewing challenging pr retro intent spec modeling implement implementing bro why challenge-me handoff writing-for-agents learn-or-do verifying show-me thought-to-skill problem-definition requirements-analysis high-level-design Raw-material README.md
 git commit -m "Update personal skills"
 git push
 ```
@@ -44,7 +48,7 @@ git push
 以下目录中的上游内容及其译稿采用 MIT License。
 
 - Copyright (c) 2026 Lauren Tan — `bro/`、`why/`。
-- Copyright (c) 2026 Matt Pocock — `Raw-material/matt-pocock-development/`、`ask-matt/`、`code-review/`、`codebase-design/`、`domain-modeling/`、`grill-me/`、`grill-with-docs/`、`grilling/`、`handoff/`、`implement-spec/`、`pr/`、`prototype/`、`retro/`、`setup-matt-pocock-skills/`、`tdd/`、`to-spec/`、`to-tickets/`、`writing-for-agents/`。
+- Copyright (c) 2026 Matt Pocock — `Raw-material/matt-pocock-development/`、`ask-matt/`、`code-review/`、`codebase-design/`、`domain-modeling/`、`grill-me/`、`grill-with-docs/`、`grilling/`、`handoff/`、`implement-spec/`、`pr/`、`prototype/`、`retro/`、`setup-matt-pocock-skills/`、`teach/`、`tdd/`、`to-spec/`、`to-tickets/`、`writing-for-agents/`。
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

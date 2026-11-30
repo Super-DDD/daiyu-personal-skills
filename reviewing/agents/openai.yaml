@@ -1,0 +1,6 @@
+interface:
+  display_name: "Reviewing"
+  short_description: "在本地逐组通读实现、检验理解，按审查意见修订并复看"
+  default_prompt: "用 $reviewing 陪我在本地审这次改动，先确认范围和提交分组。"
+policy:
+  allow_implicit_invocation: false

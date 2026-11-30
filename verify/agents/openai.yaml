@@ -1,6 +1,0 @@
-interface:
-  display_name: "Verify｜验证"
-  short_description: "由三个 Agent 分别检查 Spec、概念完整性与复杂性，汇总发现与依据"
-  default_prompt: "用 $verify 从三个方向独立检查刚才的成果，汇总发现并说明依据。"
-policy:
-  allow_implicit_invocation: false

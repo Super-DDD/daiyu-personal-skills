@@ -1,0 +1,6 @@
+interface:
+  display_name: "Verifying"
+  short_description: "按原 Spec 执行验收并留证，报告达成情况、概念完整性与复杂性"
+  default_prompt: "用 $verifying 核验本轮成果，执行约定的端到端场景，给我逐项结论和证据位置。"
+policy:
+  allow_implicit_invocation: false

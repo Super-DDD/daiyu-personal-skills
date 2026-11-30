@@ -1,0 +1,6 @@
+interface:
+  display_name: "Building Confidence"
+  short_description: "在实现前写清功能规格，与用户约定可执行的验收方式和交付证据"
+  default_prompt: "用 $building-confidence 把已确认的需求整理成 Spec，和我约定如何验收。"
+policy:
+  allow_implicit_invocation: false
