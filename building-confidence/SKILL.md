@@ -4,7 +4,7 @@ description: "在需求对齐后、实现前，与用户约定怎样验收交付
 disable-model-invocation: true
 ---
 
-# Building Confidence
+# Building-Confidence
 
 从用户已确认的需求出发，写一份用户读得懂、交付时能逐项验证的 Spec。文档分为「功能规格」和「验收约定」两部分。用户认可全文后，将定稿保存到 Home Repo，本次工作即告完成。
 
@@ -24,4 +24,4 @@ disable-model-invocation: true
 
 若用户对证据的保存位置有约定，将位置写入 Spec。把完整 Spec 呈给用户核对。有出入就围绕差异修订，再请用户确认。用户认可后，将文档保存到 Home Repo 的 `docs/specs/<项目>/<任务>.md`，把路径交给用户。
 
-后续按用户已有的授权开始实现。集成完成后，将定稿 Spec、待验收版本和运行入口交给 [$verifying](../verifying/SKILL.md)，由它执行约定的端到端场景、保存证据并报告结果。
+提示用户下一步可用 [$completing](../completing/SKILL.md) 拆单、实现并按约定验收。用户已授权实施时，带上定稿 Spec 的路径进入该环节。尚未授权时，等待用户选择。

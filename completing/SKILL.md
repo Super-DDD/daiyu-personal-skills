@@ -1,10 +1,10 @@
 ---
-name: implementing
+name: completing
 description: "从 Building Confidence 定稿的 Spec 拆分工单、实现并集成，在集成版本上按原约定验收并交付证据。"
 disable-model-invocation: true
 ---
 
-# Implementing
+# Completing
 
 从用户在 [Building Confidence](../building-confidence/SKILL.md) 中认可的 Spec 出发，在目标代码仓库实现其中的功能。用同一份 Spec 指导拆单和验收。集成版本满足验收约定、证据可供用户复核后，按项目约定结项。
 
