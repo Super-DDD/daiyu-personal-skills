@@ -37,8 +37,8 @@ metadata:
 - 想直接看刚才改了什么、现在怎么用 → [`$show-me`](../show-me/SKILL.md)。
 - 上一句太绕，想换成大白话 → [`$bro`](../bro/SKILL.md)。想用提问和新案例检验自己到底懂没懂 → [`$challenging`](../challenging/SKILL.md)。
 - 想查当初为什么这样定、依据在哪 → [`$why`](../why/SKILL.md)。
-- 准备换会话，要把进展和未决事项带过去 → [`$handoff`](../handoff/SKILL.md)。
-- 想把个人经验做成 Skill → [`$thought-to-skill`](../thought-to-skill/SKILL.md)。想检查给 Agent 读的指令写得是否清楚 → [`$writing-for-agents`](../writing-for-agents/SKILL.md)。
+- 准备换会话，要把进展和未决事项带过去 → [`$handoff`](../matt-pocock/handoff/SKILL.md)。
+- 想把个人经验做成 Skill → [`$thought-to-skill`](../thought-to-skill/SKILL.md)。想检查给 Agent 读的指令写得是否清楚 → [`$writing-for-agents`](../matt-pocock/writing-for-agents/SKILL.md)。
 
 ## 贯穿各步的个人原则
 

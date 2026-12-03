@@ -18,7 +18,7 @@ description: "把想复用的经验或做法整理成大纲，经用户认可后
 
 ## 2. 将共识写成 Skill 初版
 
-按大纲中已确认的触发方式和整体结构，参照 [Writing for Agents](../writing-for-agents/SKILL.md)，把共识写成日后调用这个 Skill 时能直接执行的指令。
+按大纲中已确认的触发方式和整体结构，参照 [Writing for Agents](../matt-pocock/writing-for-agents/SKILL.md)，把共识写成日后调用这个 Skill 时能直接执行的指令。
 
 - **Background 和 Intent → 描述。** 从背景与意图中提炼使用场景和用途，写入 `description`。
 - **正文开头。** 结合流程起点和 Spec，先说明从用户的什么问题、材料或情境出发，要达成什么结果。再写明执行时需要遵守的约束，以及怎样判断任务已经完成。

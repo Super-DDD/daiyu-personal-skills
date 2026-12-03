@@ -1,15 +1,15 @@
 # Personal Skills
 
-个人维护的手动 Skill 集合。
+个人维护的 Skill 集合。自编 Skill 位于仓库根目录，Matt Pocock 的译本和改编版集中在 [matt-pocock/](matt-pocock/)。
 
 ## 工作流程入口
 
 | 入口 | 采用的工作方式 | 调用示例 |
 | --- | --- | --- |
 | [`$learn-or-do`](learn-or-do/SKILL.md) | 按当前任务选择 Skill，说明选择并直接执行学习、实践、实现或验证等环节。 | `$learn-or-do 导出功能的方案已定，我想按方案实现。` |
-| [`$ask-matt`](ask-matt/SKILL.md) | 按 Matt Pocock 的标准开发流程选步，可从想法、spec、ticket 或代码改动开始。 | `$ask-matt 导出功能的 spec 已写好，我想拆成 ticket。` |
+| [`$ask-matt`](matt-pocock/ask-matt/SKILL.md) | 按 Matt Pocock 的标准开发流程选步，可从想法、spec、ticket 或代码改动开始。 | `$ask-matt 导出功能的 spec 已写好，我想拆成 ticket。` |
 
-## 其他 Skill 与参考资料
+## 个人 Skills 与参考资料
 
 - [`$aligning`](aligning/SKILL.md) 围绕一个问题持续追问，通过逐轮访谈对齐双方的目标、想法或需求。
 - [`$challenging`](challenging/SKILL.md) 围绕刚讨论过的关键点逐轮出判断题，每轮答后给反馈，再根据你的回答继续追问。
@@ -24,34 +24,51 @@
 - [Skill Review](skill-review/SKILL.md) 审查指定的 Skill，给出修改建议，待用户认可后落实。
 - [Case to Code](case-to-code/SKILL.md) 从一个用例逐层推演一套设计，复核后请用户确认。例：`$case-to-code 和我一起设计训练指标的周期上报。`
 - [Evaluating Options](evaluating-options/SKILL.md) 沿同一用例比较两套设计并给出取舍建议。例：`$evaluating-options 帮我比较这两套指标上报方案。`
+
+[Raw-material/](Raw-material/) 保存原始设想、早期版本和摘出的材料。
+
+## Poteto 的 Skills
+
 - [Bro｜说人话](bro/SKILL.md) 是 [Poteto 的 bro](https://github.com/cursor/plugins/blob/7a58391/pstack/skills/bro/SKILL.md) 的中文译本。
 - [Why｜追溯决策理由](why/SKILL.md) 是 [Poteto 的 why](https://github.com/cursor/plugins/blob/7a58391/pstack/skills/why/SKILL.md) 的中文译本。
-- [Handoff｜交接](handoff/SKILL.md) 是 [Matt Pocock 的 handoff](https://github.com/mattpocock/skills/blob/abeeaf9/skills/productivity/handoff/SKILL.md) 的中文译本。
-- [Writing for Agents｜为 Agent 编写文档](writing-for-agents/SKILL.md) 是 [Matt Pocock 的 writing-for-agents](https://github.com/mattpocock/skills/blob/abeeaf9/skills/productivity/writing-for-agents/SKILL.md) 的中文译本，按个人偏好设为手动调用。
-- [Teach · 引导式教学](teach/SKILL.md) 是 Matt Pocock 的跨会话教学 Skill 中文译本，包含学习目标、学习记录、资源清单和术语表模板。
+
+## Matt Pocock 的 Skills
+
+开发流程从 [`$ask-matt`](matt-pocock/ask-matt/SKILL.md) 进入，[完整目录](matt-pocock/)包含各环节的独立 Skill。
+
+- [Handoff｜交接](matt-pocock/handoff/SKILL.md) 是 [Matt Pocock 的 handoff](https://github.com/mattpocock/skills/blob/abeeaf9/skills/productivity/handoff/SKILL.md) 的中文译本。
+- [Writing for Agents｜为 Agent 编写文档](matt-pocock/writing-for-agents/SKILL.md) 是 [Matt Pocock 的 writing-for-agents](https://github.com/mattpocock/skills/blob/abeeaf9/skills/productivity/writing-for-agents/SKILL.md) 的中文译本，按个人偏好设为手动调用。
+- [Teach · 引导式教学](matt-pocock/teach/SKILL.md) 是 Matt Pocock 的跨会话教学 Skill 中文译本，包含学习目标、学习记录、资源清单和术语表模板。
 - [Matt Pocock 开发流程中文译稿](Raw-material/matt-pocock-development/README.md) 收录从想法到交付的主流程、相关 Skill 和术语索引约定。
-- `Raw-material/` 保存原始设想、早期版本和摘出的材料。
 
 ## 本机使用
 
-本仓库位于 Obsidian 笔记库根目录的 `daiyu-personal-skills/`，完整保存文件和 Git 历史。Codex 的 `~/.codex/skills/` 中为各 Skill 建有同名软链接，分别指向本仓库的同名目录。`~/daiyu-personal-skills` 是指向本仓库的兼容链接。
+在 Obsidian 笔记库中使用时，将仓库克隆到笔记库根目录的 `daiyu-personal-skills/`。本机也可通过指向该仓库的兼容链接 `~/daiyu-personal-skills` 访问。其他设备用 `git pull --ff-only` 更新。
 
-更新后在本仓库提交并推送：
+通过 `~/.codex/skills/` 安装时，每个软链接使用 Skill 原名，指向实际含有 `SKILL.md` 的目录。已有安装在更新后，可从本仓库根目录运行以下命令，把指向旧位置的 Matt Skill 软链接迁到新目录。
 
 ```sh
-git add ask-matt grill-me grilling grill-with-docs domain-modeling prototype setup-matt-pocock-skills to-spec to-tickets implement-spec teach tdd codebase-design code-review human-pr walking-through-code reviewing challenging pr retro intent spec modeling implement completing bro why challenge-me handoff writing-for-agents learn-or-do verifying show-me thought-to-skill problem-definition requirements-analysis high-level-design Raw-material README.md
-git commit -m "Update personal skills"
-git push
+for skill in "$PWD"/matt-pocock/*; do
+  name=${skill##*/}
+  link="$HOME/.codex/skills/$name"
+  if [ -L "$link" ] && [ ! -e "$link" ]; then
+    case "$(readlink "$link")" in
+      "$PWD/$name"|"$HOME/daiyu-personal-skills/$name") ln -sfn "$skill" "$link" ;;
+    esac
+  fi
+done
 ```
 
-其他设备先将本仓库克隆到 Obsidian 笔记库根目录的 `daiyu-personal-skills/`，再将所需 Skill 目录链接或安装到该设备的 Skill 目录。笔记库位置改变时需调整外部链接。更新使用 `git pull --ff-only`。
+新装时可按需链接单个 Skill。例如，在仓库根目录运行 `ln -s "$PWD/matt-pocock/teach" "$HOME/.codex/skills/teach"` 后即可通过 `$teach` 调用。
+
+更新 Skill 后，在本仓库内用 `git add -- <本次修改的路径>` 暂存相关文件，再运行 `git commit` 和 `git push`。
 
 ## 第三方许可
 
 以下目录中的上游内容及其译稿采用 MIT License。
 
 - Copyright (c) 2026 Lauren Tan — `bro/`、`why/`。
-- Copyright (c) 2026 Matt Pocock — `Raw-material/matt-pocock-development/`、`ask-matt/`、`code-review/`、`codebase-design/`、`domain-modeling/`、`grill-me/`、`grill-with-docs/`、`grilling/`、`handoff/`、`implement-spec/`、`pr/`、`prototype/`、`retro/`、`setup-matt-pocock-skills/`、`teach/`、`tdd/`、`to-spec/`、`to-tickets/`、`writing-for-agents/`。
+- Copyright (c) 2026 Matt Pocock — `matt-pocock/`、`Raw-material/matt-pocock-development/`。
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

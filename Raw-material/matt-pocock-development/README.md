@@ -17,7 +17,7 @@
 | [pr](pr.md) | 撰写 PR 正文，展示改动、前后证据和合并风险 | 正文含模板和示例。视觉表达来自 `show-me`，已收录在正文，详见 [CREDITS.md](pr-credits.md)。 |
 | [retro](retro.md) | 根据会话的一手资料，提出对 agent 工作环境的改进 | 读取原会话或日志，调用 [writing-for-agents](writing-for-agents.md)。编写 Skill 时继续读 [SKILL-MECHANICS.md](writing-for-agents/SKILL-MECHANICS.md)。 |
 
-工作区中的跨会话教学另见 [Teach · 引导式教学](../../teach/SKILL.md)。
+工作区中的跨会话教学另见 [Teach · 引导式教学](../../matt-pocock/teach/SKILL.md)。
 
 ## 测试与领域建模
 

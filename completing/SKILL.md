@@ -10,13 +10,13 @@ disable-model-invocation: true
 
 ## 1. 从 Spec 拆分工单
 
-读取 Home Repo 中的 Spec 全文，确认目标代码仓库。已有工单覆盖当前 Spec 且拆分方案已经用户确认时，直接复用。需要拆单时，调用一次 [$to-tickets](../to-tickets/SKILL.md)，传入 Spec 路径、目标仓库和工单存放方式。沿用目标项目的工单约定，个人任务默认将 Markdown 工单保存在目标仓库的 `.scratch/<任务>/issues/`。每张工单引用原 Spec，写清可独立验证的行为和前置依赖。
+读取 Home Repo 中的 Spec 全文，确认目标代码仓库。已有工单覆盖当前 Spec 且拆分方案已经用户确认时，直接复用。需要拆单时，调用一次 [$to-tickets](../matt-pocock/to-tickets/SKILL.md)，传入 Spec 路径、目标仓库和工单存放方式。沿用目标项目的工单约定，个人任务默认将 Markdown 工单保存在目标仓库的 `.scratch/<任务>/issues/`。每张工单引用原 Spec，写清可独立验证的行为和前置依赖。
 
 拆分方案经用户确认、工单保存后，由 `$to-tickets` 向主 Agent 交回工单清单。每张工单列出自己的位置和前置依赖。本地工单给出从独立 worktree 也能打开的文件绝对路径，线上工单给出 issue 链接。复用已有工单时，由主 Agent 按同样格式整理清单。
 
 ## 2. 按依赖实现并集成
 
-主 Agent 将原 Spec 路径、工单清单和目标仓库交给 [$implement-spec](../implement-spec/SKILL.md)，约定本次调用到交回待验收提交为止。按工单依赖安排实现，由 subagent 在独立 worktree 中按 TDD 开发，将成果合入同一条集成分支。完成整体代码审查并修复发现的问题后，交回集成分支和待验收的提交。
+主 Agent 将原 Spec 路径、工单清单和目标仓库交给 [$implement-spec](../matt-pocock/implement-spec/SKILL.md)，约定本次调用到交回待验收提交为止。按工单依赖安排实现，由 subagent 在独立 worktree 中按 TDD 开发，将成果合入同一条集成分支。完成整体代码审查并修复发现的问题后，交回集成分支和待验收的提交。
 
 ## 3. 在集成版本上验收并交付
 
