@@ -14,13 +14,16 @@
 - [`$aligning`](aligning/SKILL.md) 围绕一个问题持续追问，通过逐轮访谈对齐双方的目标、想法或需求。
 - [`$challenging`](challenging/SKILL.md) 围绕刚讨论过的关键点逐轮出判断题，每轮答后给反馈，再根据你的回答继续追问。
 - [`$building-confidence`](building-confidence/SKILL.md) 在实现前把已对齐的需求和验收约定写成一份 Spec，供交付时核验。
-- [`$implementing`](implementing/SKILL.md) 从已确认的 Spec 拆分工单、集成实现，按原验收约定交付证据。
-- [`$reviewing`](reviewing/SKILL.md) 在本地审查分支逐组通读代码、检验理解并复看修订。例：`$reviewing 陪我审这次导出功能的改动。`
+- [`$completing`](completing/SKILL.md) 从已确认的 Spec 拆分工单、集成实现，按原验收约定交付证据。
+- [`$reviewing`](reviewing/SKILL.md) 按行为或用例通读同一版本的代码，处理评论并复看修订。例：`$reviewing 陪我审这次导出功能的改动。`
+- [`$flexrec-ps-capacity`](flexrec-ps-capacity/SKILL.md) 根据训练任务加载的 ckpt 生成推荐 PS 台数、分表权重及告警配置示例。
 - [`$verifying`](verifying/SKILL.md) 核对当前成果与约定，给出证据。[`$show-me`](show-me/SKILL.md) 展示本轮实际变化，可在任一阶段单独调用。
 - [`$human-pr`](human-pr/SKILL.md) 在 GitLab 上逐份审查 MR，根据评论更新原 MR。通读源码时用 [`$walking-through-code`](walking-through-code/SKILL.md)，检验理解时参考 [`$challenging`](challenging/SKILL.md)。
 - 需要专门分析业务问题、需求或概要设计时，见[软件工程理解与概要设计](learn-or-do/references/software-engineering.md)。
 - [Thought to Skill](thought-to-skill/SKILL.md) 将经验、想法与实践反馈提炼为可试用的 Skill。
 - [Skill Review](skill-review/SKILL.md) 审查指定的 Skill，给出修改建议，待用户认可后落实。
+- [Case to Code](case-to-code/SKILL.md) 从一个用例逐层推演一套设计，复核后请用户确认。例：`$case-to-code 和我一起设计训练指标的周期上报。`
+- [Evaluating Options](evaluating-options/SKILL.md) 沿同一用例比较两套设计并给出取舍建议。例：`$evaluating-options 帮我比较这两套指标上报方案。`
 - [Bro｜说人话](bro/SKILL.md) 是 [Poteto 的 bro](https://github.com/cursor/plugins/blob/7a58391/pstack/skills/bro/SKILL.md) 的中文译本。
 - [Why｜追溯决策理由](why/SKILL.md) 是 [Poteto 的 why](https://github.com/cursor/plugins/blob/7a58391/pstack/skills/why/SKILL.md) 的中文译本。
 - [Handoff｜交接](handoff/SKILL.md) 是 [Matt Pocock 的 handoff](https://github.com/mattpocock/skills/blob/abeeaf9/skills/productivity/handoff/SKILL.md) 的中文译本。
@@ -36,7 +39,7 @@
 更新后在本仓库提交并推送：
 
 ```sh
-git add ask-matt grill-me grilling grill-with-docs domain-modeling prototype setup-matt-pocock-skills to-spec to-tickets implement-spec teach tdd codebase-design code-review human-pr walking-through-code reviewing challenging pr retro intent spec modeling implement implementing bro why challenge-me handoff writing-for-agents learn-or-do verifying show-me thought-to-skill problem-definition requirements-analysis high-level-design Raw-material README.md
+git add ask-matt grill-me grilling grill-with-docs domain-modeling prototype setup-matt-pocock-skills to-spec to-tickets implement-spec teach tdd codebase-design code-review human-pr walking-through-code reviewing challenging pr retro intent spec modeling implement completing bro why challenge-me handoff writing-for-agents learn-or-do verifying show-me thought-to-skill problem-definition requirements-analysis high-level-design Raw-material README.md
 git commit -m "Update personal skills"
 git push
 ```
