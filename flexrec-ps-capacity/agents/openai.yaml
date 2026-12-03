@@ -1,0 +1,6 @@
+interface:
+  display_name: "FlexRec PS 容量建议"
+  short_description: "根据训练任务加载的 checkpoint 生成 PS 台数和分表权重建议"
+  default_prompt: "用 $flexrec-ps-capacity 根据我的 BEATS 任务链接或训练 YAML 生成 PS 容量建议和权重配置示例。"
+policy:
+  allow_implicit_invocation: false
