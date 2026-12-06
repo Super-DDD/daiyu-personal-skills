@@ -1,6 +1,7 @@
 ---
 name: thought-to-skill
-description: 将想法、经验、认知框架或流程梳理并写成可复用的 Skill；用于创建 Skill，或根据修改意见迭代已有 Skill。
+disable-model-invocation: true
+description: 仅在用户明确调用 $thought-to-skill 时使用。将想法、经验、认知框架或流程梳理并写成可复用的 Skill；用于创建 Skill，或根据修改意见迭代已有 Skill。
 ---
 
 # Thought-to-skill
